@@ -10,9 +10,13 @@ function UpdateUnreadMsgBadge(unreadBadge, counterToRead, chatId){
     if (docSnap.exists()) {
        const count = docSnap.get("counter") || 0;
        unreadBadge.textContent = count;
+       if (count === 0)'{
+         unreadBadge.style.visibility = "hidden";
+       }
     }
     else {
        unreadBadge.textContent = 0;
+       unreadBadge.style.visibility = "hidden";
     }
   }, (error) => {
     console.error("UpdateUnreadMsgBadge listener failed:", error.code, error.message);
